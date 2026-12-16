@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KamaoPK - 100% Free Work & Instant PKR Earning</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --emerald-primary: #059669;
+            --emerald-dark: #047857;
+            --navy-bg: #0f172a;
+            --gold-accent: #f59e0b;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b1120;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Mobile App Shell on Desktop */
+        .app-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: #f8fafc;
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            overflow-x: hidden;
+            padding-bottom: 84px;
+        }
+        .auth-shell {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(160deg, #064e3b 0%, #0f172a 45%, #090d16 100%);
+            position: relative;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+        }
+        /* Custom Scrollbar Hide */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Glass & Card Effects */
+        .hero-gradient {
+            background: linear-gradient(135deg, #065f46 0%, #047857 50%, #0f172a 100%);
+        }
+        .gold-shimmer {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706);
+        }
+        /* Spin Wheel Animation */
+        .wheel-container {
+            transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+        }
+        /* Ticker Animation */
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(10px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-10px); }
+        }
+        .ticker-animate {
+            animation: slideUpFade 4s infinite;
+        }
+        /* Pulse Badge */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        .pulse-emerald {
+            animation: pulseGlow 2s infinite;
+        }
+        /* Smooth View Transitions */
+        .tab-view {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .tab-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[440px] pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- ==========================================
+         1. AUTHENTICATION SCREEN (REGISTER & LOGIN)
+         ========================================== -->
+    <div id="auth-screen" class="auth-shell flex flex-col justify-between p-5 text-white hidden">
+        <!-- Top Brand Header with Custom KamaoPK Shield & PKR Coin SVG Logo -->
+        <div class="pt-5 pb-4 text-center">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-gradient-to-br from-emerald-500/20 to-slate-900/90 shadow-2xl shadow-emerald-950/80 mb-3 border border-emerald-400/40 relative">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="shieldGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#34D399"/>
+                            <stop offset="50%" stop-color="#059669"/>
+                            <stop offset="100%" stop-color="#064E3B"/>
+                        </linearGradient>
+                        <linearGradient id="goldCoinGrad" x1="20" y1="18" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FDE68A"/>
+                            <stop offset="50%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#B45309"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Fintech Shield -->
+                    <path d="M32 4L10 13.5V30.5C10 44.8 19.4 57.8 32 61C44.6 57.8 54 44.8 54 30.5V13.5L32 4Z" fill="url(#shieldGrad)" stroke="#6EE7B7" stroke-width="2"/>
+                    <!-- Crescent Accent -->
+                    <path d="M43 16.5C40.2 15.2 36.8 16.2 35.2 18.8C33.6 21.4 34.4 24.8 37 26.4C34.1 26.2 31.6 23.9 31.4 20.9C31.2 17.6 33.8 14.8 37.1 14.6C39.4 14.5 41.6 15.3 43 16.5Z" fill="#FEF3C7"/>
+                    <!-- Inner Gold PKR Coin -->
+                    <circle cx="32" cy="34" r="13" fill="url(#goldCoinGrad)" stroke="#FFFBEB" stroke-width="1.5"/>
+                    <text x="32" y="38.5" text-anchor="middle" fill="#451A03" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">Rs</text>
+                </svg>
+                <span class="absolute -bottom-1.5 px-2 py-0.5 rounded-full bg-emerald-500 text-[9px] font-extrabold text-slate-950 tracking-wider shadow">VERIFIED</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <h1 class="text-2xl font-extrabold tracking-tight text-white">Kamao<span class="text-emerald-400">PK</span></h1>
+                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-400/30 rounded-full">PKR Earn</span>
+            </div>
+            <p class="text-xs text-slate-300 mt-1">100% Free Micro-Work • Zero Deposit • Instant Payout</p>
+        </div>
+
+        <!-- Auth Card -->
+        <div class="bg-slate-900/85 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-6 shadow-2xl my-auto">
+            <!-- Toggle Tabs with Real SVG Icons -->
+            <div class="grid grid-cols-2 bg-slate-800/95 p-1.5 rounded-2xl mb-6 border border-slate-700/60">
+                <button id="tab-login-btn" onclick="switchAuthMode('login')" class="py-2.5 px-2 text-xs sm:text-sm font-bold rounded-xl transition-all bg-emerald-600 text-white shadow-md flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    <span>Login Account</span>
+                </button>
+                <button id="tab-register-btn" onclick="switchAuthMode('register')" class="py-2.5 px-2 text-xs sm:text-sm font-bold rounded-xl transition-all text-slate-400 hover:text-white flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <line x1="20" y1="8" x2="20" y2="14"/>
+                        <line x1="23" y1="11" x2="17" y2="11"/>
+                    </svg>
+                    <span>Create Free ID</span>
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Mobile Number or Email</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="5" y="2" width="14" height="20" rx="3" ry="3"/>
+                                <line x1="12" y1="18" x2="12.01" y2="18"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="login-identifier" required placeholder="03001234567" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl py-3 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 rounded-xl py-3 pl-10 pr-10 text-sm text-white placeholder-slate-500 outline-none transition">
+                        <button type="button" onclick="togglePass('login-password')" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-400 pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" checked class="rounded bg-slate-800 border-slate-600 text-emerald-500 focus:ring-0">
+                        <span>Keep me logged in</span>
+                    </label>
+                    <span class="text-emerald-400 font-semibold flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        SSL Protected
+                    </span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/50 transition active:scale-[0.99] flex items-center justify-center gap-2.5 mt-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                        <polyline points="10 17 15 12 10 7"/>
+                        <line x1="15" y1="12" x2="3" y2="12"/>
+                    </svg>
+                    <span>Login & Start Earning</span>
+                </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3.5 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name (As on EasyPaisa/JazzCash)</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        <input type="text" id="reg-name" required placeholder="e.g. Muhammad Usman" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Pakistani Mobile Number</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-emerald-400 text-xs font-extrabold">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            +92
+                        </span>
+                        <input type="tel" id="reg-phone" required pattern="03[0-9]{9}" maxlength="11" placeholder="03001234567" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 rounded-xl py-2.5 pl-14 pr-4 text-sm text-white placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address <span class="text-slate-500 font-normal">(Optional)</span></label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </span>
+                        <input type="email" id="reg-email" placeholder="usman@gmail.com" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Create Password</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-emerald-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <input type="password" id="reg-password" required minlength="4" placeholder="Min 4 characters" class="w-full bg-slate-800/90 border border-slate-700 focus:border-emerald-500 rounded-xl py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-amber-300 mb-1 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                        <span>refar code</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-400">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </span>
+                        <input type="text" id="reg-ref" readonly placeholder="refar code" class="w-full bg-slate-800/90 border border-amber-500/40 rounded-xl py-2.5 pl-10 pr-4 text-sm font-mono font-bold text-amber-200 placeholder-slate-500 outline-none">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-900/50 transition active:scale-[0.99] flex items-center justify-center gap-2.5 mt-2">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="8.5" cy="7" r="4"/>
+                        <polyline points="17 11 19 13 23 9"/>
+                    </svg>
+                    <span>Register Free Account</span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Authentic Pakistani Fintech Trust Badges Footer -->
+        <div class="pt-5 pb-2 text-center">
+            <div class="flex items-center justify-center gap-2.5 mb-2.5">
+                <!-- EasyPaisa Mini Vector Badge -->
+                <div class="flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-3 py-1.5 rounded-xl">
+                    <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="15" fill="#00A859"/>
+                        <path d="M21 16.5H12.5C12.8 18.8 14.5 20.1 16.8 20.1C18.4 20.1 19.6 19.5 20.4 18.6L22.2 20.3C20.9 21.8 19 22.6 16.6 22.6C12.5 22.6 9.6 19.8 9.6 15.8C9.6 11.8 12.5 9 16.4 9C20.4 9 23 11.8 23 15.7C23 16 23 16.3 21 16.5ZM12.5 14.4H20.1C19.8 12.4 18.4 11.3 16.4 11.3C14.4 11.3 12.9 12.4 12.5 14.4Z" fill="white"/>
+                    </svg>
+                    <span class="text-[11px] font-bold text-emerald-300">easypaisa</span>
+                </div>
+
+                <!-- JazzCash Mini Vector Badge -->
+                <div class="flex items-center gap-1.5 bg-red-950/70 border border-red-500/40 px-3 py-1.5 rounded-xl">
+                    <svg class="w-4 h-4" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="16" fill="#D71920"/>
+                        <path d="M16 5L25 16L16 27L7 16L16 5Z" fill="#FFC72C"/>
+                        <circle cx="16" cy="16" r="4" fill="#D71920"/>
+                    </svg>
+                    <span class="text-[11px] font-bold text-amber-300">JazzCash</span>
+                </div>
+
+                <!-- SBP / SSL Verified Badge -->
+                <div class="flex items-center gap-1 bg-slate-800/90 border border-slate-600/60 px-2.5 py-1.5 rounded-xl">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    <span class="text-[10px] font-bold text-slate-300">0% Fee</span>
+                </div>
+            </div>
+            <p class="text-[10px] text-slate-400">No Investment Required • Min Withdrawal Rs. 500 • Rs. 5 Per Task</p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         2. MAIN APPLICATION SHELL (4 DASHBOARD LAYERS)
+         ========================================== -->
+    <div id="main-app" class="app-shell hidden">
+
+        <!-- TOP STICKY HEADER -->
+        <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Brand with Custom KamaoPK Shield & PKR Coin SVG -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-700 to-slate-900 flex items-center justify-center shadow-sm border border-emerald-500/30">
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none">
+                            <path d="M32 4L10 13.5V30.5C10 44.8 19.4 57.8 32 61C44.6 57.8 54 44.8 54 30.5V13.5L32 4Z" fill="#059669" stroke="#6EE7B7" stroke-width="2.5"/>
+                            <circle cx="32" cy="33" r="13" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2"/>
+                            <text x="32" y="38" text-anchor="middle" fill="#451A03" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">Rs</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-display font-extrabold text-base text-slate-900 tracking-tight">Kamao<span class="text-emerald-600">PK</span></span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-emerald"></span>
+                        </div>
+                        <p class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded inline-block">100% Free Work</p>
+                    </div>
+                </div>
+
+                <!-- Live Wallet Pill with Custom Wallet SVG -->
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTab('wallet')" class="flex items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-full shadow-sm hover:bg-slate-800 transition active:scale-95 border border-slate-700">
+                        <span class="w-5 h-5 rounded-full bg-emerald-500/25 text-emerald-400 flex items-center justify-center">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                                <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                                <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                                <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+                            </svg>
+                        </span>
+                        <span class="text-xs font-extrabold tracking-wide">Rs. <span id="header-balance">0</span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Social Proof Ticker -->
+            <div class="mt-2.5 bg-emerald-50/90 border border-emerald-200/70 rounded-xl px-3 py-1.5 flex items-center gap-2 overflow-hidden">
+                <span class="bg-emerald-600 text-white text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded shrink-0 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> LIVE
+                </span>
+                <p id="live-ticker-text" class="text-[11px] font-semibold text-emerald-900 truncate ticker-animate">
+                    Hamza from Lahore just withdrew Rs. 550 via EasyPaisa!
+                </p>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             LAYER 1: HOME / OVERVIEW DASHBOARD
+             ========================================== -->
+        <main id="view-dashboard" class="tab-view active p-4 space-y-5">
+            <!-- Greeting -->
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-xs text-slate-500 font-medium">Assalam-o-Alaikum,</p>
+                    <h2 id="dash-user-name" class="text-lg font-extrabold text-slate-900">User Name</h2>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                    <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    No Deposit
+                </span>
+            </div>
+
+            <!-- HERO BALANCE CARD WITH PKR COIN LOGO -->
+            <div class="hero-gradient rounded-3xl p-5 text-white shadow-xl shadow-emerald-950/20 relative overflow-hidden">
+                <!-- Decorative Circles -->
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-400/10 blur-xl"></div>
+                <div class="absolute -left-8 -bottom-10 w-32 h-32 rounded-full bg-amber-400/10 blur-xl"></div>
+
+                <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-medium text-emerald-200 uppercase tracking-wider flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M9 12h6M12 9v6"/>
+                        </svg>
+                        Available Wallet Balance
+                    </span>
+                    <span class="text-[11px] bg-white/15 backdrop-blur-md px-2.5 py-0.5 rounded-full font-bold text-emerald-100 border border-white/10">
+                        Rs. 5 / Task
+                    </span>
+                </div>
+
+                <div class="flex items-center justify-between my-1">
+                    <div class="flex items-baseline gap-1.5">
+                        <span class="text-lg font-bold text-emerald-300">PKR</span>
+                        <h1 id="dash-balance" class="text-4xl font-extrabold tracking-tight">0.00</h1>
+                    </div>
+                    <!-- Gold Rupee Coin Emblem -->
+                    <div class="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center">
+                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="15" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/>
+                            <text x="18" y="22.5" text-anchor="middle" fill="#451A03" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">Rs</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Progress Toward Rs. 500 Minimum Withdrawal -->
+                <div class="mt-4 bg-black/25 rounded-2xl p-3 border border-white/10">
+                    <div class="flex justify-between items-center text-xs mb-1.5">
+                        <span class="text-emerald-100 font-medium">Min Withdrawal Goal (Rs. 500)</span>
+                        <span id="goal-percent" class="font-bold text-amber-300">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-900/70 rounded-full overflow-hidden p-0.5">
+                        <div id="goal-progress-bar" class="h-full rounded-full gold-shimmer transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <p id="goal-remaining-text" class="text-[11px] text-emerald-200 mt-1.5">
+                        Complete 100 free tasks (Rs. 5 each) to unlock instant withdrawal!
+                    </p>
+                </div>
+
+                <!-- Mini Stats Row -->
+                <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15 text-center">
+                    <div>
+                        <p class="text-[10px] text-emerald-200 uppercase">Total Earned</p>
+                        <p class="text-sm font-bold text-white">Rs. <span id="dash-total-earned">0</span></p>
+                    </div>
+                    <div class="border-x border-white/15">
+                        <p class="text-[10px] text-emerald-200 uppercase">Tasks Done</p>
+                        <p class="text-sm font-bold text-amber-300"><span id="dash-tasks-count">0</span></p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] text-emerald-200 uppercase">Withdrawn</p>
+                        <p class="text-sm font-bold text-white">Rs. <span id="dash-withdrawn">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUICK EARNING ACTIONS (4-GRID WITH CUSTOM REAL VECTOR LOGOS ON EVERY BUTTON) -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-extrabold text-slate-800">Daily Free Earning Zone</h3>
+                    <span class="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">100% Free</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2.5">
+                    <!-- Daily Check-in Button -->
+                    <button onclick="claimDailyBonus()" id="btn-daily-checkin" class="bg-white border border-slate-200/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-sm hover:border-emerald-400 transition active:scale-95">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-1.5 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="3" ry="3"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                                <polyline points="9 16 11 18 15 14"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-800 leading-tight">Daily Bonus</span>
+                        <span id="checkin-badge" class="text-[10px] font-extrabold text-emerald-600 mt-0.5">+Rs. 10</span>
+                    </button>
+
+                    <!-- Spin & Win Button -->
+                    <button onclick="openSpinModal()" class="bg-white border border-slate-200/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-sm hover:border-amber-400 transition active:scale-95">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center mb-1.5 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <circle cx="12" cy="12" r="9"/>
+                                <circle cx="12" cy="12" r="2.5"/>
+                                <line x1="12" y1="3" x2="12" y2="9.5"/>
+                                <line x1="12" y1="14.5" x2="12" y2="21"/>
+                                <line x1="3" y1="12" x2="9.5" y2="12"/>
+                                <line x1="14.5" y1="12" x2="21" y2="12"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-800 leading-tight">Lucky Spin</span>
+                        <span class="text-[10px] font-extrabold text-amber-600 mt-0.5">Win Rs. 15</span>
+                    </button>
+
+                    <!-- All Rs. 5 Tasks Button -->
+                    <button onclick="switchTab('earn')" class="bg-white border border-slate-200/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-sm hover:border-blue-400 transition active:scale-95">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center mb-1.5 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-800 leading-tight">Start Tasks</span>
+                        <span class="text-[10px] font-extrabold text-blue-600 mt-0.5">Rs. 5 / Task</span>
+                    </button>
+
+                    <!-- Invite & Earn Button -->
+                    <button onclick="switchTab('profile')" class="bg-white border border-slate-200/90 rounded-2xl p-2.5 flex flex-col items-center text-center shadow-sm hover:border-purple-400 transition active:scale-95">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-600 text-white flex items-center justify-center mb-1.5 shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-800 leading-tight">Invite Team</span>
+                        <span class="text-[10px] font-extrabold text-purple-600 mt-0.5">+Rs. 50</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- FEATURED HIGH-SPEED TASKS PREVIEW -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Hot Tasks Available Now</h3>
+                        <p class="text-[11px] text-slate-500">Har task complete karne par Rs. 5 foran wallet mein</p>
+                    </div>
+                    <button onclick="switchTab('earn')" class="text-xs font-bold text-emerald-600 hover:underline flex items-center gap-1">
+                        <span>View All</span>
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                </div>
+
+                <div id="home-featured-tasks" class="space-y-2.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- RECENT VERIFIED PAYOUTS WITH AUTHENTIC EASYPAISA & JAZZCASH SVG LOGOS -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-emerald-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        Recent EasyPaisa & JazzCash Payouts
+                    </h3>
+                    <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Verified</span>
+                </div>
+                <div class="space-y-2.5 text-xs">
+                    <!-- EasyPaisa Payout -->
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="15" fill="#00A859"/>
+                                    <path d="M21 16.5H12.5C12.8 18.8 14.5 20.1 16.8 20.1C18.4 20.1 19.6 19.5 20.4 18.6L22.2 20.3C20.9 21.8 19 22.6 16.6 22.6C12.5 22.6 9.6 19.8 9.6 15.8C9.6 11.8 12.5 9 16.4 9C20.4 9 23 11.8 23 15.7C23 16 23 16.3 21 16.5ZM12.5 14.4H20.1C19.8 12.4 18.4 11.3 16.4 11.3C14.4 11.3 12.9 12.4 12.5 14.4Z" fill="white"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800">Ayesha Khan <span class="text-slate-400 font-normal">(0312-****891)</span></p>
+                                <p class="text-[10px] text-slate-500">2 mins ago • Free Tasks</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-extrabold text-emerald-600">Rs. 750</p>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">easypaisa</span>
+                        </div>
+                    </div>
+
+                    <!-- JazzCash Payout -->
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                                    <rect width="32" height="32" rx="16" fill="#D71920"/>
+                                    <path d="M16 5L25 16L16 27L7 16L16 5Z" fill="#FFC72C"/>
+                                    <circle cx="16" cy="16" r="4" fill="#D71920"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800">Muhammad Rizwan <span class="text-slate-400 font-normal">(0304-****412)</span></p>
+                                <p class="text-[10px] text-slate-500">7 mins ago • Free Tasks</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-extrabold text-emerald-600">Rs. 1,100</p>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-800">JazzCash</span>
+                        </div>
+                    </div>
+
+                    <!-- EasyPaisa Payout 2 -->
+                    <div class="flex items-center justify-between p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none">
+                                    <circle cx="16" cy="16" r="15" fill="#00A859"/>
+                                    <path d="M21 16.5H12.5C12.8 18.8 14.5 20.1 16.8 20.1C18.4 20.1 19.6 19.5 20.4 18.6L22.2 20.3C20.9 21.8 19 22.6 16.6 22.6C12.5 22.6 9.6 19.8 9.6 15.8C9.6 11.8 12.5 9 16.4 9C20.4 9 23 11.8 23 15.7C23 16 23 16.3 21 16.5ZM12.5 14.4H20.1C19.8 12.4 18.4 11.3 16.4 11.3C14.4 11.3 12.9 12.4 12.5 14.4Z" fill="white"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-slate-800">Sanaullah Baloch <span class="text-slate-400 font-normal">(0345-****903)</span></p>
+                                <p class="text-[10px] text-slate-500">14 mins ago • Free Tasks</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-extrabold text-emerald-600">Rs. 500</p>
+                            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">easypaisa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             LAYER 2: EARN / TASKS HUB (RS. 5 PER TASK)
+             ========================================== -->
+        <main id="view-earn" class="tab-view p-4 space-y-4">
+            <!-- Header Banner -->
+            <div class="bg-gradient-to-r from-slate-900 to-slate-800 rounded-3xl p-4 text-white shadow-md">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30">
+                            Flat Rate Reward
+                        </span>
+                        <h2 class="text-lg font-extrabold mt-1">Earn Rs. 5 Per Task</h2>
+                        <p class="text-xs text-slate-300">Watch Ads, Solve Captcha, Math Quiz & Social Tasks</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/30 flex flex-col items-center justify-center">
+                        <span class="text-[10px] font-bold text-amber-300">PKR</span>
+                        <span class="text-lg font-extrabold text-white leading-none">5</span>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-slate-700/80 flex items-center justify-between text-xs">
+                    <span class="text-slate-300">Completed Today: <strong id="earn-completed-stat" class="text-emerald-400">0 / 12</strong></span>
+                    <button onclick="resetDemoTasks()" class="text-[11px] text-amber-300 hover:underline font-bold flex items-center gap-1.5 bg-white/10 px-2.5 py-1 rounded-lg">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        <span>Refresh Tasks</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category Filter Pills with Real Vector Icons -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="task-category-filters">
+                <button onclick="filterTasks('all', this)" class="cat-pill active shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>All (12)</span>
+                </button>
+                <button onclick="filterTasks('ads', this)" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-red-500" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    <span>Video Ads</span>
+                </button>
+                <button onclick="filterTasks('captcha', this)" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    <span>Captcha</span>
+                </button>
+                <button onclick="filterTasks('visit', this)" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>Web Visits</span>
+                </button>
+                <button onclick="filterTasks('social', this)" class="cat-pill shrink-0 px-3.5 py-2 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                    <span>Social</span>
+                </button>
+            </div>
+
+            <!-- Tasks List Container -->
+            <div id="all-tasks-list" class="space-y-3">
+                <!-- Dynamically rendered tasks -->
+            </div>
+        </main>
+
+        <!-- ==========================================
+             LAYER 3: WALLET & WITHDRAW (NO DEPOSIT)
+             ========================================== -->
+        <main id="view-wallet" class="tab-view p-4 space-y-4">
+            <!-- Zero Deposit Notice Banner -->
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                    <h4 class="text-xs font-extrabold text-emerald-950">100% Free Platform — Deposit Option Disabled</h4>
+                    <p class="text-[11px] text-emerald-800 leading-relaxed mt-0.5">
+                        KamaoPK par koi deposit ya investment nahi hoti. Sirf free tasks complete karein aur <strong>Rs. 500</strong> hone par EasyPaisa ya JazzCash mein withdraw lein.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Wallet Balance Card -->
+            <div class="bg-slate-900 rounded-3xl p-5 text-white shadow-lg">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs text-slate-400 font-medium">Withdrawable Balance</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        Min Limit: Rs. 500
+                    </span>
+                </div>
+                <div class="text-3xl font-extrabold mt-1 text-white">
+                    Rs. <span id="wallet-balance-display">0.00</span>
+                </div>
+                <div id="wallet-eligibility-msg" class="mt-3 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- WITHDRAWAL FORM CARD -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-sm">
+                <h3 class="text-base font-extrabold text-slate-900 mb-1">Withdraw Funds</h3>
+                <p class="text-xs text-slate-500 mb-4">Select EasyPaisa or JazzCash Pakistan</p>
+
+                <form onsubmit="handleWithdraw(event)" class="space-y-4">
+                    <!-- Payment Method Selector (AUTHENTIC EASYPAISA & JAZZCASH VECTOR LOGOS) -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-2">Choose Payment Gateway</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <!-- EasyPaisa Real Brand Logo Card -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="withdraw-method" value="EasyPaisa" checked class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-[#00A859] peer-checked:bg-emerald-50/70 transition flex flex-col items-center text-center shadow-sm">
+                                    <div class="w-12 h-12 rounded-2xl bg-[#00A859] flex items-center justify-center mb-1.5 shadow-md">
+                                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                                            <path d="M25.5 18.8H12.2C12.7 22.3 15.3 24.3 18.9 24.3C21.4 24.3 23.3 23.4 24.6 22L27.4 24.6C25.3 27 22.3 28.2 18.6 28.2C12.2 28.2 7.7 23.9 7.7 17.7C7.7 11.5 12.2 7.2 18.3 7.2C24.5 7.2 28.6 11.5 28.6 17.6C28.6 18.1 28.6 18.5 25.5 18.8ZM12.2 15.5H24.1C23.6 12.4 21.4 10.7 18.3 10.7C15.2 10.7 12.8 12.4 12.2 15.5Z" fill="white"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-slate-900">easypaisa</span>
+                                    <span class="text-[10px] text-[#00A859] font-bold">Instant Transfer</span>
+                                </div>
+                            </label>
+
+                            <!-- JazzCash Real Brand Logo Card -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="withdraw-method" value="JazzCash" class="peer sr-only">
+                                <div class="p-3.5 rounded-2xl border-2 border-slate-200 peer-checked:border-[#D71920] peer-checked:bg-red-50/60 transition flex flex-col items-center text-center shadow-sm">
+                                    <div class="w-12 h-12 rounded-2xl bg-[#D71920] flex items-center justify-center mb-1.5 shadow-md">
+                                        <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none">
+                                            <path d="M18 4L30 18L18 32L6 18L18 4Z" fill="#FFC72C"/>
+                                            <path d="M18 10L24.5 18L18 26L11.5 18L18 10Z" fill="#D71920"/>
+                                            <circle cx="18" cy="18" r="3" fill="#FFC72C"/>
+                                        </svg>
+                                    </div>
+                                    <span class="text-xs font-extrabold text-slate-900">JazzCash</span>
+                                    <span class="text-[10px] text-[#D71920] font-bold">Instant Transfer</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Account Holder Name -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Account Title / Full Name</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            </span>
+                            <input type="text" id="wd-name" required placeholder="Enter EasyPaisa / JazzCash Account Name" class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl py-3 pl-10 pr-3.5 text-sm outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Account Number -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Account Mobile Number</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </span>
+                            <input type="tel" id="wd-number" required pattern="03[0-9]{9}" maxlength="11" placeholder="03XXXXXXXXX" class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl py-3 pl-10 pr-3.5 text-sm outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Amount -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-bold text-slate-700">Withdraw Amount (PKR)</label>
+                            <button type="button" onclick="setMaxWithdraw()" class="text-[11px] font-bold text-emerald-600 hover:underline">Max Balance</button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-emerald-600">Rs.</span>
+                            <input type="number" id="wd-amount" required min="500" step="1" placeholder="Minimum 500" class="w-full bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl py-3 pl-10 pr-4 text-sm font-bold outline-none transition">
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Minimum withdrawal: <strong>Rs. 500</strong> • 0% Fee</p>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition active:scale-[0.99] flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        <span>Withdraw Now (Instant)</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- WITHDRAWAL HISTORY -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm">
+                <h3 class="text-sm font-extrabold text-slate-900 mb-3">Your Withdrawal History</h3>
+                <div id="withdrawal-history-list" class="space-y-2.5">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================
+             LAYER 4: TEAM, LEDGER & PROFILE
+             ========================================== -->
+        <main id="view-profile" class="tab-view p-4 space-y-4">
+            <!-- Profile Header Card -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-5 shadow-sm text-center relative overflow-hidden">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600 to-slate-900 text-white text-2xl font-extrabold flex items-center justify-center mx-auto shadow-md mb-3" id="profile-avatar">
+                    U
+                </div>
+                <h2 id="profile-name" class="text-lg font-extrabold text-slate-900">User Name</h2>
+                <p id="profile-phone" class="text-xs text-slate-500 font-medium mt-0.5">03001234567</p>
+                <div class="inline-flex items-center gap-1.5 mt-2.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
+                    <svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                    Verified Free Worker • ID #<span id="profile-id">PK1024</span>
+                </div>
+            </div>
+
+            <!-- INVITE & EARN CARD -->
+            <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-3xl p-5 text-white shadow-md">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase bg-black/20 px-2.5 py-0.5 rounded-full">Team Commission</span>
+                        <h3 class="text-lg font-extrabold mt-1">Invite Friends & Earn Rs. 50</h3>
+                        <p class="text-xs text-amber-100 mt-0.5">Apna referral code share karein aur har dost par bonus paayein.</p>
+                    </div>
+                    <svg class="w-9 h-9 text-white/30 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+
+                <div class="mt-4 bg-white/15 backdrop-blur-md rounded-2xl p-3 border border-white/20 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] text-amber-100 uppercase">Your Invite Code</p>
+                        <p id="profile-ref-code" class="text-base font-extrabold tracking-wider">KAMAO786</p>
+                    </div>
+                    <button onclick="copyReferralCode()" class="bg-white text-orange-700 hover:bg-amber-50 px-3.5 py-2 rounded-xl text-xs font-extrabold shadow-sm transition active:scale-95 flex items-center gap-1.5">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>Copy Code</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TELEGRAM CHANNEL BUTTON -->
+            <button onclick="window.open('https://t.me/+sX7iVo2XgPEyOWM8', '_blank', 'noopener,noreferrer')" class="w-full py-3.5 px-4 rounded-2xl bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/40 text-sky-950 font-bold text-xs transition flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center shadow-sm">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-extrabold text-slate-900">Telegram Channel</p>
+                        <p class="text-[10px] text-slate-600 break-all">https://t.me/+sX7iVo2XgPEyOWM8</p>
+                    </div>
+                </div>
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+
+            <!-- RECENT EARNING LEDGER (TASK HISTORY) -->
+            <div class="bg-white rounded-3xl border border-slate-200/90 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-extrabold text-slate-900">Earning Ledger (Rs. 5 Tasks)</h3>
+                    <span class="text-[11px] text-slate-400 font-medium">Auto-Saved</span>
+                </div>
+                <div id="earning-ledger-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- LOGOUT BUTTON WITH REAL SVG ICON -->
+            <button onclick="handleLogout()" class="w-full py-3.5 rounded-2xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-bold text-sm transition flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Logout Account</span>
+            </button>
+        </main>
+
+        <!-- ==========================================
+             BOTTOM 4-LAYER NAVIGATION BAR (DUAL-TONE SVG ICONS)
+             ========================================== -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white/95 backdrop-blur-lg border-t border-slate-200/90 px-2 py-2 z-40 shadow-[0_-8px_25px_rgba(0,0,0,0.04)]">
+            <div class="grid grid-cols-4 gap-1">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn active flex flex-col items-center justify-center py-1.5 rounded-2xl text-emerald-600 bg-emerald-50/80 transition">
+                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span class="text-[11px] font-bold">Home</span>
+                </button>
+
+                <button onclick="switchTab('earn')" id="nav-earn" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-900 transition relative">
+                    <span class="absolute top-1 right-5 w-2 h-2 rounded-full bg-amber-500"></span>
+                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M9 12h6M12 9v6"/>
+                    </svg>
+                    <span class="text-[11px] font-bold">Earn Rs.5</span>
+                </button>
+
+                <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-900 transition">
+                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/>
+                        <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/>
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>
+                    </svg>
+                    <span class="text-[11px] font-bold">Withdraw</span>
+                </button>
+
+                <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-500 hover:text-slate-900 transition">
+                    <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span class="text-[11px] font-bold">Account</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ==========================================
+         INTERACTIVE TASK EXECUTION MODAL
+         ========================================== -->
+    <div id="task-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white w-full max-w-[420px] rounded-3xl p-5 shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-task-icon" class="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center">
+                        <!-- Dynamic SVG logo -->
+                    </span>
+                    <div>
+                        <h3 id="modal-task-title" class="text-sm font-extrabold text-slate-900">Task Title</h3>
+                        <p class="text-[11px] text-emerald-600 font-bold">Reward: +Rs. 5.00</p>
+                    </div>
+                </div>
+                <button onclick="closeTaskModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+
+            <!-- Dynamic Interactive Task Body -->
+            <div id="modal-task-body" class="py-5">
+                <!-- Filled dynamically based on task type -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         LUCKY SPIN WHEEL MODAL
+         ========================================== -->
+    <div id="spin-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-slate-900 text-white w-full max-w-[400px] rounded-3xl p-6 shadow-2xl border border-slate-700 text-center relative">
+            <button onclick="closeSpinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+
+            <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                Daily Free Lucky Spin
+            </span>
+            <h3 class="text-xl font-extrabold mt-2">Spin & Win Instant PKR</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Har roz free spin ghuma kar Rs. 5 se Rs. 15 jeetein!</p>
+
+            <!-- Wheel Graphic -->
+            <div class="relative w-52 h-52 mx-auto my-6">
+                <!-- Pointer -->
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 text-amber-400 drop-shadow">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21L4 7h16l-8 14z"/></svg>
+                </div>
+                <div id="spin-wheel" class="wheel-container w-full h-full rounded-full border-4 border-amber-400 shadow-xl relative overflow-hidden" style="background: conic-gradient(#059669 0deg 60deg, #d97706 60deg 120deg, #0284c7 120deg 180deg, #7c3aed 180deg 240deg, #e11d48 240deg 300deg, #10b981 300deg 360deg);">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-12 h-12 rounded-full bg-slate-900 border-2 border-amber-400 flex items-center justify-center font-extrabold text-xs text-amber-300 shadow">
+                            PKR
+                        </div>
+                    </div>
+                    <span class="absolute top-4 left-1/2 -translate-x-1/2 text-[11px] font-extrabold text-white">Rs. 15</span>
+                    <span class="absolute bottom-4 left-1/2 -translate-x-1/2 text-[11px] font-extrabold text-white">Rs. 5</span>
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-white">Rs. 10</span>
+                    <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-extrabold text-white">Rs. 8</span>
+                </div>
+            </div>
+
+            <button id="spin-now-btn" onclick="triggerSpin()" class="w-full py-3.5 rounded-xl gold-shimmer text-slate-950 font-extrabold text-sm shadow-lg transition active:scale-95 flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+                <span>SPIN NOW (FREE)</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT APPLICATION LOGIC & PERSISTENCE
+         ========================================== -->
+    <script>
+        // Storage Keys
+        const STORAGE_USERS_KEY = 'kamaopk_users_db_v1';
+        const STORAGE_SESSION_KEY = 'kamaopk_active_session_v1';
+
+        // Crisp Brand & Action SVG Logos for Tasks
+        const BRAND_SVGS = {
+            youtube: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="#FF0000"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+            tiktok: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="#0F172A"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+            chrome: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#4285F4"/><path d="M12 2a10 10 0 0 1 8.66 5H12a5 5 0 0 0-4.33 2.5L4.34 3.7A9.96 9.96 0 0 1 12 2z" fill="#EA4335"/><path d="M2.66 8.5L7.67 17A5 5 0 0 0 12 17l-3.33 5.8A10 10 0 0 1 2.66 8.5z" fill="#34A853"/><path d="M20.66 7A10 10 0 0 1 12 22l3.33-5.8A5 5 0 0 0 17 12h4.9a9.9 9.9 0 0 0-1.24-5z" fill="#FBBC05"/><circle cx="12" cy="12" r="4" fill="white"/></svg>`,
+            math: `<svg class="w-6 h-6 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>`,
+            captcha: `<svg class="w-6 h-6 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+            daraz: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#F85606"/><path d="M7 8h10l-1 10H8L7 8z" stroke="white" stroke-width="2"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8" stroke="white" stroke-width="2"/></svg>`,
+            jazzcash: `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#D71920"/><path d="M16 5L25 16L16 27L7 16L16 5Z" fill="#FFC72C"/><circle cx="16" cy="16" r="4" fill="#D71920"/></svg>`,
+            whatsapp: `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="#25D366"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>`,
+            gold: `<svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`
+        };
+
+        // Master Task Catalog (Every single task gives Rs. 5 with real brand SVG)
+        const TASK_CATALOG = [
+            { id: 't1', category: 'ads', title: 'Watch Sponsored YouTube Ad #1', desc: '8 seconds commercial view', reward: 5, type: 'timer', duration: 8, logoKey: 'youtube' },
+            { id: 't2', category: 'captcha', title: 'Solve Quick Math Captcha', desc: 'Verify human calculation & earn', reward: 5, type: 'math', logoKey: 'math' },
+            { id: 't3', category: 'visit', title: 'Visit Partner Tech Blog', desc: 'Read article preview for 8 seconds', reward: 5, type: 'timer', duration: 8, logoKey: 'chrome' },
+            { id: 't4', category: 'social', title: 'Subscribe Official YouTube Channel', desc: 'Click & verify channel subscription', reward: 5, type: 'social', platform: 'YouTube', logoKey: 'youtube' },
+            { id: 't5', category: 'captcha', title: 'Type Security Code Captcha', desc: 'Enter the 5-character code accurately', reward: 5, type: 'text_captcha', logoKey: 'captcha' },
+            { id: 't6', category: 'ads', title: 'Watch Daraz Flash Promo Ad', desc: 'Watch promo banner for 8 seconds', reward: 5, type: 'timer', duration: 8, logoKey: 'daraz' },
+            { id: 't7', category: 'social', title: 'Daily Pakistan Wallet Survey', desc: 'Answer 1 quick question about wallets', reward: 5, type: 'poll', logoKey: 'whatsapp' },
+            { id: 't8', category: 'visit', title: 'Check Daily Gold & Dollar Rate', desc: 'View live Pakistan finance update', reward: 5, type: 'timer', duration: 7, logoKey: 'gold' },
+            { id: 't9', category: 'social', title: 'Follow TikTok Creator Page', desc: 'Verify follow action for instant Rs. 5', reward: 5, type: 'social', platform: 'TikTok', logoKey: 'tiktok' },
+            { id: 't10', category: 'captcha', title: 'Fast Addition Verification #2', desc: 'Solve simple 2-digit sum', reward: 5, type: 'math', logoKey: 'math' },
+            { id: 't11', category: 'ads', title: 'Watch JazzCash App Promo', desc: '8-second video view reward', reward: 5, type: 'timer', duration: 8, logoKey: 'jazzcash' },
+            { id: 't12', category: 'visit', title: 'Explore PSL Cricket Schedule', desc: 'Stay on page for 7 seconds', reward: 5, type: 'timer', duration: 7, logoKey: 'chrome' }
+        ];
+
+        // Live Payout Ticker Messages
+        const TICKER_MESSAGES = [
+            "Hamza from Lahore just withdrew Rs. 550 via EasyPaisa!",
+            "Zainab from Karachi received Rs. 1,200 in JazzCash!",
+            "Bilal from Rawalpindi completed 10 tasks & earned Rs. 50!",
+            "Usman from Faisalabad withdrew Rs. 600 via EasyPaisa!",
+            "Fatima from Multan just cashed out Rs. 850 via JazzCash!"
+        ];
+
+        let currentUser = null;
+        let currentCategory = 'all';
+        let activeTimerInterval = null;
+        let tickerIdx = 0;
+
+        // ==========================================
+        // INITIALIZATION (PERSISTS ACROSS REFRESH)
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            startLiveTicker();
+            restoreSession();
+        });
+
+        function restoreSession() {
+            try {
+                const sessionPhone = localStorage.getItem(STORAGE_SESSION_KEY);
+                const usersDB = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
+
+                if (sessionPhone && usersDB[sessionPhone]) {
+                    currentUser = usersDB[sessionPhone];
+                    showMainApp();
+                } else {
+                    showAuthScreen();
+                }
+            } catch (err) {
+                console.error('Session restore error:', err);
+                showAuthScreen();
+            }
+        }
+
+        function saveCurrentUser() {
+            if (!currentUser) return;
+            const usersDB = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
+            usersDB[currentUser.phone] = currentUser;
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(usersDB));
+            localStorage.setItem(STORAGE_SESSION_KEY, currentUser.phone);
+        }
+
+        // ==========================================
+        // AUTHENTICATION HANDLERS
+        // ==========================================
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = 'py-2.5 text-sm font-bold rounded-xl transition-all bg-emerald-600 text-white shadow-md';
+                regBtn.className = 'py-2.5 text-sm font-bold rounded-xl transition-all text-slate-400 hover:text-white';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = 'py-2.5 text-sm font-bold rounded-xl transition-all bg-emerald-600 text-white shadow-md';
+                loginBtn.className = 'py-2.5 text-sm font-bold rounded-xl transition-all text-slate-400 hover:text-white';
+            }
+        }
+
+        function togglePass(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function encodeInterleavedRefarId(rawValue) {
+            if (!rawValue) return '';
+            const bigLetters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            let result = '';
+            for (let i = 0; i < rawValue.length; i++) {
+                const ch = rawValue[i];
+                if (/[a-zA-Z0-9]/.test(ch)) {
+                    const filler = bigLetters[Math.floor(Math.random() * bigLetters.length)];
+                    result += ch.toLowerCase() + filler;
+                } else {
+                    result += ch;
+                }
+            }
+            return result;
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (!/^03\d{9}$/.test(phone)) {
+                showToast('Please enter a valid 11-digit Pakistani number (03XXXXXXXXX)', 'error');
+                return;
+            }
+
+            const usersDB = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
+            if (usersDB[phone]) {
+                showToast('This mobile number is already registered! Please Login.', 'error');
+                switchAuthMode('login');
+                document.getElementById('login-identifier').value = phone;
+                return;
+            }
+
+            const generatedRefarCode = encodeInterleavedRefarId(password);
+            document.getElementById('reg-ref').value = generatedRefarCode;
+
+            const newUser = {
+                id: 'PK' + Math.floor(10000 + Math.random() * 89999),
+                name,
+                phone,
+                email,
+                password,
+                myRefCode: generatedRefarCode,
+                balance: 0,
+                totalEarned: 0,
+                totalWithdrawn: 0,
+                completedTasks: [],
+                lastCheckInDate: null,
+                lastSpinDate: null,
+                ledger: [],
+                withdrawals: []
+            };
+
+            usersDB[phone] = newUser;
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(usersDB));
+            localStorage.setItem(STORAGE_SESSION_KEY, phone);
+            currentUser = newUser;
+
+            showToast('Account Created Successfully!', 'success');
+            showMainApp();
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            const usersDB = JSON.parse(localStorage.getItem(STORAGE_USERS_KEY) || '{}');
+            let matchedUser = null;
+
+            for (const key in usersDB) {
+                const u = usersDB[key];
+                if ((u.phone === identifier || (u.email && u.email.toLowerCase() === identifier)) && u.password === password) {
+                    matchedUser = u;
+                    break;
+                }
+            }
+
+            if (!matchedUser) {
+                showToast('Invalid Mobile/Email or Password!', 'error');
+                return;
+            }
+
+            currentUser = matchedUser;
+            localStorage.setItem(STORAGE_SESSION_KEY, currentUser.phone);
+            showToast(`Welcome back, ${currentUser.name}!`, 'success');
+            showMainApp();
+        }
+
+        function handleLogout() {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+            currentUser = null;
+            showToast('Logged out successfully', 'info');
+            showAuthScreen();
+        }
+
+        function showAuthScreen() {
+            document.getElementById('auth-screen').classList.remove('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            refreshAllUI();
+        }
+
+        // ==========================================
+        // NAVIGATION BETWEEN 4 DASHBOARD LAYERS
+        // ==========================================
+        function switchTab(tabName) {
+            // Update views
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+            const targetView = document.getElementById('view-' + tabName);
+            if (targetView) targetView.classList.add('active');
+
+            // Update bottom nav active state
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active', 'text-emerald-600', 'bg-emerald-50/80');
+                btn.classList.add('text-slate-500');
+            });
+
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.add('active', 'text-emerald-600', 'bg-emerald-50/80');
+                activeBtn.classList.remove('text-slate-500');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            refreshAllUI();
+        }
+
+        // ==========================================
+        // REFRESH ALL UI DATA FROM STATE
+        // ==========================================
+        function refreshAllUI() {
+            if (!currentUser) return;
+
+            // Header & Hero Balances
+            document.getElementById('header-balance').textContent = currentUser.balance.toLocaleString();
+            document.getElementById('dash-user-name').textContent = currentUser.name;
+            document.getElementById('dash-balance').textContent = currentUser.balance.toFixed(2);
+            document.getElementById('dash-total-earned').textContent = currentUser.totalEarned.toLocaleString();
+            document.getElementById('dash-tasks-count').textContent = currentUser.completedTasks.length;
+            document.getElementById('dash-withdrawn').textContent = currentUser.totalWithdrawn.toLocaleString();
+
+            // Min Withdrawal Rs. 500 Progress
+            const minGoal = 500;
+            const pct = Math.min(100, Math.round((currentUser.balance / minGoal) * 100));
+            document.getElementById('goal-percent').textContent = pct + '%';
+            document.getElementById('goal-progress-bar').style.width = pct + '%';
+
+            const remaining = Math.max(0, minGoal - currentUser.balance);
+            const goalTextEl = document.getElementById('goal-remaining-text');
+            if (remaining === 0) {
+                goalTextEl.innerHTML = `<span class="text-amber-300 font-bold"><i class="fa-solid fa-circle-check"></i> Goal Reached! You can withdraw Rs. ${currentUser.balance} right now.</span>`;
+            } else {
+                const tasksNeeded = Math.ceil(remaining / 5);
+                goalTextEl.textContent = `Rs. ${remaining} more needed (~${tasksNeeded} free tasks) to unlock withdrawal.`;
+            }
+
+            // Daily Check-in State
+            const todayStr = new Date().toDateString();
+            const checkinBadge = document.getElementById('checkin-badge');
+            if (currentUser.lastCheckInDate === todayStr) {
+                checkinBadge.textContent = 'Claimed ✓';
+                checkinBadge.className = 'text-[10px] font-bold text-slate-400 mt-0.5';
+            } else {
+                checkinBadge.textContent = '+Rs. 10';
+                checkinBadge.className = 'text-[10px] font-extrabold text-emerald-600 mt-0.5';
+            }
+
+            // Render Tasks
+            renderHomeFeaturedTasks();
+            renderAllTasks();
+
+            // Wallet Layer
+            document.getElementById('wallet-balance-display').textContent = currentUser.balance.toFixed(2);
+            const walletMsg = document.getElementById('wallet-eligibility-msg');
+            if (currentUser.balance >= 500) {
+                walletMsg.className = 'mt-3 text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-xl px-3 py-2 font-semibold';
+                walletMsg.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Eligible for Instant Withdrawal via EasyPaisa or JazzCash!`;
+            } else {
+                walletMsg.className = 'mt-3 text-xs text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2';
+                walletMsg.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Minimum withdrawal is <strong>Rs. 500</strong>. Earn <strong>Rs. ${500 - currentUser.balance}</strong> more from free tasks.`;
+            }
+            if (!document.getElementById('wd-name').value) {
+                document.getElementById('wd-name').value = currentUser.name;
+            }
+            if (!document.getElementById('wd-number').value) {
+                document.getElementById('wd-number').value = currentUser.phone;
+            }
+            renderWithdrawalHistory();
+
+            // Profile Layer
+            document.getElementById('profile-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('profile-name').textContent = currentUser.name;
+            document.getElementById('profile-phone').textContent = currentUser.phone + (currentUser.email ? ' • ' + currentUser.email : '');
+            document.getElementById('profile-id').textContent = currentUser.id;
+            document.getElementById('profile-ref-code').textContent = currentUser.myRefCode;
+            renderEarningLedger();
+        }
+
+        // ==========================================
+        // TASKS RENDERING & EXECUTION (RS. 5 EACH)
+        // ==========================================
+        function renderHomeFeaturedTasks() {
+            const container = document.getElementById('home-featured-tasks');
+            const featured = TASK_CATALOG.slice(0, 3);
+            container.innerHTML = featured.map(task => createTaskCardHTML(task)).join('');
+        }
+
+        function filterTasks(cat, btnEl) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(p => {
+                p.className = 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200';
+            });
+            btnEl.className = 'cat-pill active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-600 text-white shadow-sm';
+            renderAllTasks();
+        }
+
+        function renderAllTasks() {
+            const container = document.getElementById('all-tasks-list');
+            const completedCount = currentUser.completedTasks.length;
+            document.getElementById('earn-completed-stat').textContent = `${completedCount} / ${TASK_CATALOG.length}`;
+
+            const filtered = currentCategory === 'all'
+                ? TASK_CATALOG
+                : TASK_CATALOG.filter(t => t.category === currentCategory);
+
+            container.innerHTML = filtered.map(task => createTaskCardHTML(task)).join('');
+        }
+
+        function createTaskCardHTML(task) {
+            const isDone = currentUser.completedTasks.includes(task.id);
+            const brandLogo = BRAND_SVGS[task.logoKey] || BRAND_SVGS.chrome;
+            return `
+                <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border ${isDone ? 'border-slate-100 opacity-70' : 'border-slate-200/90 hover:border-emerald-400'} shadow-sm transition">
+                    <div class="flex items-center gap-3 pr-2">
+                        <div class="w-11 h-11 rounded-2xl bg-slate-50 flex items-center justify-center shrink-0 border border-slate-200/80 shadow-xs">
+                            ${brandLogo}
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-extrabold text-slate-900 leading-snug">${task.title}</h4>
+                            <p class="text-[11px] text-slate-500 mt-0.5">${task.desc}</p>
+                            <span class="inline-block mt-1 text-[10px] font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
+                                +Rs. ${task.reward}.00
+                            </span>
+                        </div>
+                    </div>
+                    ${isDone
+                        ? `<span class="shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-500 text-xs font-bold flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg> Done</span>`
+                        : `<button onclick="openTaskModal('${task.id}')" class="shrink-0 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition active:scale-95 flex items-center gap-1.5"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Start +Rs.5</span></button>`
+                    }
+                </div>
+            `;
+        }
+
+        function openTaskModal(taskId) {
+            const task = TASK_CATALOG.find(t => t.id === taskId);
+            if (!task) return;
+
+            if (currentUser.completedTasks.includes(task.id)) {
+                showToast('You have already completed this task!', 'info');
+                return;
+            }
+
+            document.getElementById('modal-task-title').textContent = task.title;
+            document.getElementById('modal-task-icon').innerHTML = BRAND_SVGS[task.logoKey] || BRAND_SVGS.chrome;
+            const body = document.getElementById('modal-task-body');
+
+            if (task.type === 'timer') {
+                let sec = task.duration || 8;
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="bg-slate-900 text-white rounded-2xl p-6 relative overflow-hidden">
+                            <p class="text-xs text-emerald-300 uppercase font-bold tracking-wider mb-1">Sponsored Content Active</p>
+                            <p class="text-sm text-slate-300 mb-4">${task.desc}</p>
+                            <div class="w-16 h-16 rounded-full border-4 border-emerald-500 flex items-center justify-center mx-auto text-xl font-extrabold text-white" id="task-countdown">
+                                ${sec}s
+                            </div>
+                        </div>
+                        <button id="claim-timer-btn" disabled class="w-full py-3.5 rounded-xl bg-slate-200 text-slate-400 font-extrabold text-sm cursor-not-allowed transition">
+                            Please wait ${sec} seconds...
+                        </button>
+                    </div>
+                `;
+
+                clearInterval(activeTimerInterval);
+                activeTimerInterval = setInterval(() => {
+                    sec--;
+                    const countEl = document.getElementById('task-countdown');
+                    const btnEl = document.getElementById('claim-timer-btn');
+                    if (!countEl || !btnEl) {
+                        clearInterval(activeTimerInterval);
+                        return;
+                    }
+                    if (sec > 0) {
+                        countEl.textContent = sec + 's';
+                        btnEl.textContent = `Please wait ${sec} seconds...`;
+                    } else {
+                        clearInterval(activeTimerInterval);
+                        countEl.innerHTML = '<svg class="w-7 h-7 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+                        btnEl.disabled = false;
+                        btnEl.className = 'w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg cursor-pointer transition active:scale-95 flex items-center justify-center gap-2';
+                        btnEl.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Claim Rs. 5.00 Now!</span>';
+                        btnEl.onclick = () => completeTaskReward(task);
+                    }
+                }, 1000);
+            }
+            else if (task.type === 'math') {
+                const n1 = Math.floor(10 + Math.random() * 40);
+                const n2 = Math.floor(5 + Math.random() * 25);
+                const ans = n1 + n2;
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <p class="text-xs text-slate-500">Solve this quick math problem to verify human work:</p>
+                        <div class="bg-slate-100 rounded-2xl py-5 px-4 text-2xl font-extrabold text-slate-900 tracking-wider">
+                            ${n1} + ${n2} = ?
+                        </div>
+                        <input type="number" id="math-answer-input" placeholder="Enter your answer" class="w-full border-2 border-slate-200 focus:border-emerald-500 rounded-xl py-3 px-4 text-center text-lg font-extrabold outline-none">
+                        <button onclick="verifyMathTask('${task.id}', ${ans})" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Verify & Collect Rs. 5</span>
+                        </button>
+                    </div>
+                `;
+            }
+            else if (task.type === 'text_captcha') {
+                const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let code = '';
+                for (let i = 0; i < 5; i++) code += chars[Math.floor(Math.random() * chars.length)];
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <p class="text-xs text-slate-500">Type the exact security characters shown below:</p>
+                        <div class="bg-slate-900 text-amber-300 font-mono rounded-2xl py-4 px-4 text-2xl font-extrabold tracking-[0.35em] select-none">
+                            ${code}
+                        </div>
+                        <input type="text" id="captcha-text-input" maxlength="5" placeholder="Enter 5-letter code" class="w-full border-2 border-slate-200 focus:border-emerald-500 rounded-xl py-3 px-4 text-center text-lg font-extrabold uppercase tracking-widest outline-none">
+                        <button onclick="verifyTextCaptcha('${task.id}', '${code}')" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Submit Captcha (+Rs. 5)</span>
+                        </button>
+                    </div>
+                `;
+            }
+            else if (task.type === 'social') {
+                body.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center mx-auto">
+                            ${BRAND_SVGS[task.logoKey] || BRAND_SVGS.youtube}
+                        </div>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Step 1: Click <strong>Open ${task.platform}</strong> below.<br>
+                            Step 2: Subscribe / Follow and return here to claim your <strong>Rs. 5</strong> reward.
+                        </p>
+                        <button id="social-step1-btn" onclick="unlockSocialClaim('${task.id}')" class="w-full py-3 rounded-xl bg-slate-900 text-white font-bold text-xs shadow transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            <span>Open ${task.platform} Page</span>
+                        </button>
+                        <button id="social-claim-btn" disabled class="w-full py-3.5 rounded-xl bg-slate-200 text-slate-400 font-extrabold text-sm cursor-not-allowed">
+                            Complete Step 1 First
+                        </button>
+                    </div>
+                `;
+            }
+            else if (task.type === 'poll') {
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        <p class="text-xs font-bold text-slate-800">Which mobile payment wallet do you prefer in Pakistan?</p>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-emerald-50">
+                            <input type="radio" name="poll-opt" value="EasyPaisa" checked class="text-emerald-600">
+                            <span class="text-xs font-bold text-slate-800">easypaisa (Telenor Microfinance)</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-red-50">
+                            <input type="radio" name="poll-opt" value="JazzCash" class="text-red-600">
+                            <span class="text-xs font-bold text-slate-800">JazzCash (Mobilink Microfinance)</span>
+                        </label>
+                        <button onclick="completeTaskReward(TASK_CATALOG.find(x => x.id === '${task.id}'))" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg mt-2 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>Submit Vote & Earn Rs. 5</span>
+                        </button>
+                    </div>
+                `;
+            }
+
+            const modal = document.getElementById('task-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function unlockSocialClaim(taskId) {
+            const s1 = document.getElementById('social-step1-btn');
+            const claimBtn = document.getElementById('social-claim-btn');
+            s1.innerHTML = '<span>Verifying action...</span>';
+            setTimeout(() => {
+                s1.innerHTML = '<svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span>Action Verified!</span>';
+                claimBtn.disabled = false;
+                claimBtn.className = 'w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm shadow-lg cursor-pointer flex items-center justify-center gap-2';
+                claimBtn.innerHTML = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Claim Rs. 5.00 Reward</span>';
+                const task = TASK_CATALOG.find(t => t.id === taskId);
+                claimBtn.onclick = () => completeTaskReward(task);
+            }, 2200);
+        }
+
+        function verifyMathTask(taskId, correctAns) {
+            const val = parseInt(document.getElementById('math-answer-input').value, 10);
+            if (val === correctAns) {
+                const task = TASK_CATALOG.find(t => t.id === taskId);
+                completeTaskReward(task);
+            } else {
+                showToast('Wrong answer! Please try again.', 'error');
+            }
+        }
+
+        function verifyTextCaptcha(taskId, correctCode) {
+            const val = document.getElementById('captcha-text-input').value.trim().toUpperCase();
+            if (val === correctCode) {
+                const task = TASK_CATALOG.find(t => t.id === taskId);
+                completeTaskReward(task);
+            } else {
+                showToast('Captcha mismatch! Check letters carefully.', 'error');
+            }
+        }
+
+        function completeTaskReward(task) {
+            if (!task || !currentUser) return;
+            if (!currentUser.completedTasks.includes(task.id)) {
+                currentUser.completedTasks.push(task.id);
+                creditUserWallet(task.reward, task.title);
+            }
+            closeTaskModal();
+            refreshAllUI();
+        }
+
+        function closeTaskModal() {
+            clearInterval(activeTimerInterval);
+            const modal = document.getElementById('task-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetDemoTasks() {
+            if (!currentUser) return;
+            currentUser.completedTasks = [];
+            saveCurrentUser();
+            refreshAllUI();
+            showToast('New batch of Rs. 5 tasks loaded!', 'success');
+        }
+
+        // ==========================================
+        // DAILY BONUS & LUCKY SPIN WHEEL
+        // ==========================================
+        function claimDailyBonus() {
+            const todayStr = new Date().toDateString();
+            if (currentUser.lastCheckInDate === todayStr) {
+                showToast('Today\'s Rs. 10 Daily Bonus already claimed! Come back tomorrow.', 'info');
+                return;
+            }
+            currentUser.lastCheckInDate = todayStr;
+            creditUserWallet(10, 'Daily Check-in Bonus');
+            refreshAllUI();
+        }
+
+        let isSpinning = false;
+        function openSpinModal() {
+            const modal = document.getElementById('spin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSpinModal() {
+            if (isSpinning) return;
+            const modal = document.getElementById('spin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function triggerSpin() {
+            if (isSpinning) return;
+            const todayStr = new Date().toDateString();
+            if (currentUser.lastSpinDate === todayStr) {
+                showToast('You already used today\'s Free Spin! Complete Rs. 5 tasks to earn more.', 'info');
+                return;
+            }
+
+            isSpinning = true;
+            const prizes = [5, 8, 10, 15, 5, 12];
+            const wonAmount = prizes[Math.floor(Math.random() * prizes.length)];
+            const wheel = document.getElementById('spin-wheel');
+            const randomDeg = 1440 + Math.floor(Math.random() * 360);
+            wheel.style.transform = `rotate(${randomDeg}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                currentUser.lastSpinDate = todayStr;
+                creditUserWallet(wonAmount, 'Lucky Spin Wheel Reward');
+                refreshAllUI();
+                closeSpinModal();
+            }, 4100);
+        }
+
+        function creditUserWallet(amount, sourceTitle) {
+            currentUser.balance += amount;
+            currentUser.totalEarned += amount;
+            currentUser.ledger.unshift({
+                title: sourceTitle,
+                amount: amount,
+                time: formatNow()
+            });
+            saveCurrentUser();
+            showToast(`+Rs. ${amount}.00 added to your wallet!`, 'success');
+        }
+
+        // ==========================================
+        // WITHDRAWAL SYSTEM (MIN RS. 500 - EASYPAISA / JAZZCASH)
+        // ==========================================
+        function setMaxWithdraw() {
+            if (!currentUser) return;
+            document.getElementById('wd-amount').value = Math.floor(currentUser.balance);
+        }
+
+        function handleWithdraw(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const method = document.querySelector('input[name="withdraw-method"]:checked').value;
+            const accName = document.getElementById('wd-name').value.trim();
+            const accNumber = document.getElementById('wd-number').value.trim();
+            const amount = parseFloat(document.getElementById('wd-amount').value);
+
+            if (!/^03\d{9}$/.test(accNumber)) {
+                showToast('Please enter a valid 11-digit EasyPaisa/JazzCash number (03XXXXXXXXX)', 'error');
+                return;
+            }
+
+            if (isNaN(amount) || amount < 500) {
+                showToast('Minimum withdrawal is Rs. 500!', 'error');
+                return;
+            }
+
+            if (amount > currentUser.balance) {
+                showToast(`Insufficient balance! You need Rs. ${500 - currentUser.balance} more to withdraw.`, 'error');
+                return;
+            }
+
+            // Deduct balance & record withdrawal
+            currentUser.balance -= amount;
+            currentUser.totalWithdrawn += amount;
+
+            const txRecord = {
+                txId: 'TXN' + Math.floor(10000000 + Math.random() * 89999999),
+                method,
+                accName,
+                accNumber,
+                amount,
+                status: 'Processing',
+                time: formatNow()
+            };
+
+            currentUser.withdrawals.unshift(txRecord);
+            saveCurrentUser();
+
+            document.getElementById('wd-amount').value = '';
+            refreshAllUI();
+            showToast(`Rs. ${amount} withdrawal via ${method} submitted!`, 'success');
+        }
+
+        function renderWithdrawalHistory() {
+            const container = document.getElementById('withdrawal-history-list');
+            if (!currentUser.withdrawals || currentUser.withdrawals.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-6 text-slate-400">
+                        <svg class="w-8 h-8 mx-auto mb-1.5 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        <p class="text-xs font-medium">No withdrawals yet. Reach Rs. 500 to cash out!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = currentUser.withdrawals.map(w => {
+                const isEP = w.method === 'EasyPaisa';
+                const logoSvg = isEP
+                    ? `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" fill="#00A859"/><path d="M21 16.5H12.5C12.8 18.8 14.5 20.1 16.8 20.1C18.4 20.1 19.6 19.5 20.4 18.6L22.2 20.3C20.9 21.8 19 22.6 16.6 22.6C12.5 22.6 9.6 19.8 9.6 15.8C9.6 11.8 12.5 9 16.4 9C20.4 9 23 11.8 23 15.7C23 16 23 16.3 21 16.5ZM12.5 14.4H20.1C19.8 12.4 18.4 11.3 16.4 11.3C14.4 11.3 12.9 12.4 12.5 14.4Z" fill="white"/></svg>`
+                    : `<svg class="w-6 h-6" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="16" fill="#D71920"/><path d="M16 5L25 16L16 27L7 16L16 5Z" fill="#FFC72C"/><circle cx="16" cy="16" r="4" fill="#D71920"/></svg>`;
+                return `
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
+                                ${logoSvg}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold ${isEP ? 'text-[#00A859]' : 'text-[#D71920]'}">${w.method}</span>
+                                    <span class="text-[10px] text-slate-400">• ${w.txId}</span>
+                                </div>
+                                <p class="text-[11px] font-semibold text-slate-700 mt-0.5">${w.accName} (${w.accNumber})</p>
+                                <p class="text-[10px] text-slate-400">${w.time}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm font-extrabold text-slate-900">Rs. ${w.amount}</p>
+                            <span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                                ${w.status}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEarningLedger() {
+            const container = document.getElementById('earning-ledger-list');
+            if (!currentUser.ledger || currentUser.ledger.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">No earnings recorded yet. Complete your first Rs. 5 task!</p>`;
+                return;
+            }
+
+            container.innerHTML = currentUser.ledger.map(item => `
+                <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                    <div>
+                        <p class="font-bold text-slate-800">${item.title}</p>
+                        <p class="text-[10px] text-slate-400">${item.time}</p>
+                    </div>
+                    <span class="font-extrabold text-emerald-600">+Rs. ${item.amount}</span>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // UTILITIES (CLIPBOARD, TOAST, TICKER)
+        // ==========================================
+        function copyReferralCode() {
+            if (!currentUser) return;
+            const textToCopy = `refar code: ${currentUser.myRefCode} | Telegram Channel: https://t.me/+sX7iVo2XgPEyOWM8`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Referral code & invite message copied!', 'success');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-slate-900 text-white border-emerald-500',
+                error: 'bg-red-950 text-white border-red-500',
+                info: 'bg-slate-800 text-white border-amber-400'
+            };
+            const icons = {
+                success: '<svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+                error: '<svg class="w-4 h-4 text-red-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+                info: '<svg class="w-4 h-4 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+            };
+
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border-l-4 shadow-xl text-xs font-bold transition-all duration-300 ${styles[type] || styles.success}`;
+            toast.innerHTML = `${icons[type] || icons.success}<span>${message}</span>`;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function startLiveTicker() {
+            const tickerEl = document.getElementById('live-ticker-text');
+            setInterval(() => {
+                tickerIdx = (tickerIdx + 1) % TICKER_MESSAGES.length;
+                if (tickerEl) tickerEl.textContent = TICKER_MESSAGES[tickerIdx];
+            }, 4000);
+        }
+
+        function formatNow() {
+            const now = new Date();
+            return now.toLocaleDateString('en-PK', { day: '2-digit', month: 'short' }) + ', ' +
+                   now.toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
+        }
+    </script>
+</body>
+</html>
